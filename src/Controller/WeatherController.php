@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\Location;
+use App\Repository\LocationRepository;
 use App\Repository\MeasurementRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,16 +10,21 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class WeatherController extends AbstractController
 {
-    #[Route('/weather/{name}', name: 'app_weather')]
-    public function city(Location $name, MeasurementRepository $repository): Response
-    {
-        $measurements = $repository->findByLocationName($name);
+    #[Route('/weather/{city}/{country?}', name: 'app_weather')]
+    public function city(
+        string $city,
+        ?string $country,
+        LocationRepository $locationRepo,
+        MeasurementRepository $measurementRepo
+    ): Response {
+        $country = $country ?? 'PL';
 
-
+        $location = $locationRepo->findByCity($city, $country)
+            ?? throw $this->createNotFoundException('Location not found');
 
         return $this->render('weather/city.html.twig', [
-            'location' => $measurements[0]->getLocation(),
-            'measurements' => $measurements,
+            'location' => $location,
+            'measurements' => $measurementRepo->findByLocation($location),
         ]);
     }
 }

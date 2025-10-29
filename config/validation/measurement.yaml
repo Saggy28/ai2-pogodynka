@@ -1,0 +1,10 @@
+Measurement:
+    properties:
+        temperature:
+            - NotBlank: ~
+            - Type: float
+            - Range:
+                  min: -100
+                  max: 100
+                  minMessage: "Celsius must be between -100 and 100."
+                  maxMessage: "Celsius must be between -100 and 100."

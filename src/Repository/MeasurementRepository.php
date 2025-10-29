@@ -16,18 +16,18 @@ class MeasurementRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Measurement::class);
     }
-    public function findByLocationName(string $locationName)
+    public function findByLocation(Location $location)
     {
-        $qb = $this->createQueryBuilder('m')
-            ->innerJoin('m.location', 'l')
-            ->where('l.name = :locationName')
-            ->setParameter('locationName', $locationName)
+        $qb = $this->createQueryBuilder('m');
+        $qb->where('m.location = :location')
+            ->setParameter('location', $location)
             ->andWhere('m.date > :now')
             ->setParameter('now', date('Y-m-d'));
 
-        return $qb->getQuery()->getResult();
+        $query = $qb->getQuery();
+        $result = $query->getResult();
+        return $result;
     }
-
     //    /**
     //     * @return Measurement[] Returns an array of Measurement objects
     //     */
@@ -52,4 +52,6 @@ class MeasurementRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+
 }
