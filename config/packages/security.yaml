@@ -36,22 +36,22 @@ security:
         ROLE_ADMIN:
             - ROLE_USER
             - ROLE_LOCATION_EDIT
+            - ROLE_MEASUREMENT_INDEX
+            - ROLE_MEASUREMENT_SHOW
+            - ROLE_LOCATION_NEW
+        ROLE_AG_MEASUREMENT_WRITE:
+            - ROLE_MEASUREMENT_NEW
+            - ROLE_MEASUREMENT_EDIT
+            - ROLE_MEASUREMENT_DELETE
         ROLE_USER:
             - ROLE_LOCATION_INDEX
         ROLE_AG_LOCATION_READ:
             - ROLE_LOCATION_INDEX
             - ROLE_LOCATION_SHOW
         ROLE_AG_LOCATION_WRITE:
-            - ROLE_LOCATION_NEW
             - ROLE_LOCATION_EDIT
             - ROLE_LOCATION_DELETE
-        ROLE_AG_MEASUREMENT_READ:
-            - ROLE_MEASUREMENT_INDEX
-            - ROLE_MEASUREMENT_SHOW
-        ROLE_AG_MEASUREMENT_WRITE:
-            - ROLE_MEASUREMENT_NEW
-            - ROLE_MEASUREMENT_EDIT
-            - ROLE_MEASUREMENT_DELETE
+
 
 when@test:
     security:
